@@ -1,0 +1,40 @@
+{
+  "name": "tsps-electron",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Desktop window for the TSPS web client",
+  "author": "BeefBeefs",
+  "main": "dist/main.js",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "start": "tsc && electron .",
+    "dist": "tsc && electron-builder --win nsis --publish never"
+  },
+  "build": {
+    "appId": "app.rsps.tsps.electron",
+    "productName": "TSPS",
+    "files": [
+      "dist/**/*",
+      "static/**/*"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "electronLanguages": [
+      "en-US"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "artifactName": "TSPS-Setup-${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0",
+    "typescript": "7.0.2"
+  }
+}
